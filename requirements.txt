@@ -1,0 +1,11 @@
+aiogram
+sqlalchemy
+asyncpg
+redis
+certifi
+greenlet
+cryptography
+aiohttp
+python-dotenv
+asyncmy
+alembic
