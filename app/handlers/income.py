@@ -19,14 +19,14 @@ income_factory = HandlerFactory(income)
 async def get_sales_success_message(amount, date_str, tg_id):
     income = await rq.get_income_by_date(tg_id, date_str)
     if income and income.sales_income:
-        return f"💲 Продажи в размере {amount} ₽ успешно сохранены!\n🔥 Ваш процент с продаж составил {income.sales_income} ₽"
-    return f"💲 Продажи в размере {amount} ₽ успешно сохранены!"
+        return f"💲 Продажи в размере {float(amount):.2f} ₽ успешно сохранены!\n🔥 Ваш процент с продаж составил {float(income.sales_income):.2f} ₽"
+    return f"💲 Продажи в размере {float(amount):.2f} ₽ успешно сохранены!"
 
 async def get_hours_worked_success_message(amount, date_str, tg_id):
     income = await rq.get_income_by_date(tg_id, date_str)
     if income and income.hours_worked:
-        return f"{amount} часов успешно сохранено!\n🔥 Ваш заработок за часы составил {income.hours_salary} ₽"
-    return f"{amount} часов успешно сохранено!"
+        return f"⏱️ {float(amount):.2f} часов успешно сохранено!\n🔥 Ваш заработок за часы составил {float(income.hours_salary):.2f} ₽"
+    return f"{float(amount):.2f} часов успешно сохранено!"
 
 income_factory.register_type(
     'tips', rq.update_tips,
@@ -112,15 +112,15 @@ async def confirm_all_income(callback: CallbackQuery, state: FSMContext):
         return
 
     summary = f"📊 Сводка за {date_str}:\n\n"
-    summary += f"💲 Продажи: {income_record.sales_amount} ₽\n"
-    summary += f"🔥 Процент с продаж: {income_record.sales_income} ₽\n"
-    summary += f"⏱️ Отработано часов: {income_record.hours_worked}\n"
-    summary += f"💰 Зарплата: {income_record.hours_salary} ₽\n"
-    summary += f"🪙 Чаевые: {income_record.tips} ₽\n"
-    summary += f"💸 Доп. доход: {income_record.another_incomes} ₽\n"
-    summary += f"🚩 Штрафы: {income_record.deductions} ₽\n"
+    summary += f"💲 Продажи: {float(income_record.sales_amount):.2f} ₽\n"
+    summary += f"🔥 Процент с продаж: {float(income_record.sales_income):.2f} ₽\n"
+    summary += f"⏱️ Отработано часов: {float(income_record.hours_worked):.2f}\n"
+    summary += f"💰 Зарплата: {float(income_record.hours_salary):.2f} ₽\n"
+    summary += f"🪙 Чаевые: {float(income_record.tips):.2f} ₽\n"
+    summary += f"💸 Доп. доход: {float(income_record.another_incomes):.2f} ₽\n"
+    summary += f"🚩 Штрафы: {float(income_record.deductions):.2f} ₽\n"
     summary += f"———————————————\n"
-    summary += f"💵 Общий доход: {income_record.total_income} ₽"
+    summary += f"💵 Общий доход: {float(income_record.total_income):.2f} ₽"
 
     await callback.answer('Все данные сохранены!')
     await callback.message.answer(summary, reply_markup=kb.get_main_menu())

@@ -37,14 +37,15 @@ class Income(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id = mapped_column(BigInteger, ForeignKey('users.id', ondelete="CASCADE"))
     income_date: Mapped[date] = mapped_column(DATE, default=date.today())
+
     hours_worked: Mapped[float] = mapped_column(Numeric(4, 2), default=0.0)
-    hours_salary: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
-    sales_income: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
     sales_amount: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
     tips: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
     another_incomes: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
     deductions: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
-    total_income: Mapped[float] = mapped_column(Numeric(20, 2), default=0.0)
+
+    applied_hourly_rate: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0)
+    applied_sale_percentage: Mapped[float] = mapped_column(Numeric(10, 5), default=0.0)
 
     user = relationship("User", back_populates='incomes')
 
